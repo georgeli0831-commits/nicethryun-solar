@@ -3,7 +3,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { site } from '../src/config/site.mjs';
-import { canonicalPathFor, createPageSeo, isSearchIndexable, normalizePath, robotsText, serializeJsonLd } from '../src/lib/seo.mjs';
+import { canonicalPathFor, createPageSeo, createSitemapSerializer, isSearchIndexable, normalizePath, robotsText, serializeJsonLd } from '../src/lib/seo.mjs';
+import { localizedProduct, productSpecifications } from '../src/lib/product-catalog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const json = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -12,6 +13,7 @@ const applications = json('src/data/applications.json');
 const imagePaths = json('src/data/image-paths.json');
 const { familyNames } = json('src/data/labels.json');
 const data = { site, products, applications, imagePaths, familyNames };
+const sitemapEntry = createSitemapSerializer({ domain: site.domain, products, applications, imagePaths });
 const routes = [
   '/', '/products/', ...products.map((p) => `/products/${p.id}/`),
   '/applications/', ...Object.keys(applications).map((id) => `/applications/${id === 'entryway' ? 'entry' : id}/`),
@@ -28,6 +30,7 @@ assert.equal(new Set(metadata.map((item) => item.title)).size, routes.length, 'E
 assert.equal(new Set(metadata.map((item) => item.description)).size, routes.length, 'Each canonical route needs a distinct description');
 for (const page of metadata) {
   assert.ok(page.title && page.description);
+  assert.ok(page.description.length >= 120 && page.description.length <= 155, `Search description length: ${page.canonicalPath}`);
   publicImageExists(page.image);
   const [organization] = byType(page, 'Organization');
   assert.equal(organization['@id'], `${site.domain}/#organization`);
@@ -37,26 +40,67 @@ for (const page of metadata) {
   assert.equal(byType(page, 'WebSite')[0].publisher['@id'], organization['@id']);
   assert.equal(JSON.parse(serializeJsonLd(page.graph))['@context'], 'https://schema.org');
 }
-for (const product of products) {
+for (const record of products) {
+  const product = localizedProduct(record);
   const page = createPageSeo(`/products/${product.id}/?ref=test`, data, { title: `NICETHRYUN — ${product.name}`, description: site.description });
   const [schema] = byType(page, 'Product');
   assert.equal(schema.name, product.name);
-  assert.ok(page.description.includes(product.desc));
+  assert.match(page.description.slice(0, 60), /\bsolar\b/i, `Early product term: ${product.id}`);
   assert.equal(schema.image[0], page.image, 'Product OG and structured data must show the actual product');
+  assert.ok(schema.image.length <= 4, `Limit structured product images: ${product.id}`);
+  schema.image.forEach(publicImageExists);
+  assert.deepEqual(schema.brand, { '@id': `${site.domain}/#organization` });
+  assert.equal(schema.category, familyNames[product.family]);
   assert.equal(schema.model, product.model || undefined);
-  assert.ok(schema.description.includes(product.specNote), 'Preserve supplier-data qualification');
-  for (const key of ['offers', 'review', 'aggregateRating', 'sku', 'mpn', 'gtin', 'manufacturer', 'hasCertification']) {
+  assert.equal(schema.mpn, product.model || undefined);
+  const qualification = product.specNote || product.source;
+  if (qualification) assert.ok(schema.description.includes(qualification), 'Preserve supplier-data qualification');
+  for (const key of ['offers', 'review', 'aggregateRating', 'sku', 'gtin', 'manufacturer', 'hasCertification']) {
     assert.equal(schema[key], undefined, `Do not fabricate ${key}`);
   }
-  const visibleFacts = new Map([['Panel arrangement', product.panel], ['Installation format', product.mount], ...product.specs]);
+  const visibleFacts = new Map([
+    ['Panel arrangement', product.panel], ['Installation format', product.mount],
+    ...productSpecifications(product).map(({ label, value }) => [label, value]),
+  ]);
   for (const fact of schema.additionalProperty) {
     assert.equal(fact.value, visibleFacts.get(fact.name), 'Every structured specification must match a visible source value');
-    assert.notEqual(fact.value, 'Confirm with sample', 'Unknown values are not product specifications');
+    assert.doesNotMatch(fact.value, /^(confirm with sample|not specified|to be confirmed|unknown)$/i, 'Unknown values are not product specifications');
   }
+  assert.deepEqual(sitemapEntry({ url: page.canonical }).img, schema.image);
   const crumbs = byType(page, 'BreadcrumbList')[0].itemListElement;
   assert.deepEqual(crumbs.map((item) => item.name), ['Home', 'Products', familyNames[product.family], product.name]);
   assert.equal(crumbs.at(-2).item, `${site.domain}/products/?family=${product.family}`);
 }
+const sampler = {
+  id: 'fixture-gallery-test', name: 'Solar fixture sample', family: 'sensor',
+  updatedAt: '2026-11-20', panel: 'To be confirmed',
+  specs: [
+    { key: 'battery_capacity', value: '1200', unit: 'mAh' },
+    { key: 'runtime', value: '12', unit: 'h', status: 'conflict' },
+    ['Legacy missing value', 'Not specified'],
+  ],
+  images: [
+    { file: '/images/products/multi-head.webp', role: 'main', evidence: 'photo' },
+    { file: '/images/products/compact-wall.webp', role: 'detail', evidence: 'photo' },
+    { file: '/images/products/solar-flood.webp', role: 'detail', evidence: 'photo' },
+    { file: '/images/products/split-panel.webp', role: 'detail', evidence: 'photo' },
+    { file: '/images/products/slim-wall.webp', role: 'detail', evidence: 'photo' },
+    { file: '/images/scenes/energy.webp', role: 'concept', evidence: 'photo' },
+    { file: '/images/scenes/daytime.webp', role: 'scene', evidence: 'composite' },
+    { file: '/images/scene-entry.jpg', role: 'detail', evidence: 'composite' },
+  ],
+};
+const example = createPageSeo(`/products/${sampler.id}/`, { ...data, products: [sampler] });
+const [exampleSchema] = byType(example, 'Product');
+const primaryPhotos = sampler.images.slice(0, 4).map(({ file }) => new URL(file, site.domain).href);
+assert.deepEqual(exampleSchema.image, primaryPhotos);
+assert.deepEqual(exampleSchema.additionalProperty, [{ '@type': 'PropertyValue', name: 'Battery capacity', value: '1200 mAh' }]);
+assert.equal(exampleSchema.mpn, undefined);
+const sampleSitemap = createSitemapSerializer({ domain: site.domain, products: [sampler] });
+assert.deepEqual(sampleSitemap({ url: example.canonical }), { url: example.canonical, lastmod: '2026-11-20', img: primaryPhotos });
+assert.deepEqual(sampleSitemap({ url: `${site.domain}/unknown-update/` }), { url: `${site.domain}/unknown-update/` });
+const invalidDateSitemap = createSitemapSerializer({ domain: site.domain, products: [{ ...sampler, updatedAt: '2026-02-30' }] });
+assert.equal(invalidDateSitemap({ url: example.canonical }).lastmod, undefined);
 assert.equal(normalizePath('/products/?family=sensor#top'), '/products/');
 assert.equal(canonicalPathFor('/applications/patio/?source=test'), '/applications/garden/');
 assert.equal(createPageSeo('/applications/patio/', data).canonical, `${site.domain}/applications/garden/`);
@@ -92,7 +136,7 @@ if (process.argv.includes('--built')) {
     publicImageExists(tagValue('og:image', 'property'));
     const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '');
     const description = tagValue('description');
-    assert.ok(title && description, `Built metadata: ${route}`);
+    assert.ok(title && description.length >= 120 && description.length <= 155, `Built metadata: ${route}`);
     if (isSearchIndexable(route)) {
       assert.ok(!builtTitles.has(title), `Duplicate built title: ${route}`);
       assert.ok(!builtDescriptions.has(description), `Duplicate built description: ${route}`);
@@ -123,6 +167,18 @@ if (process.argv.includes('--built')) {
   const sitemap = readdirSync(dist).filter((file) => /^sitemap.*\.xml$/.test(file)).map((file) => readFileSync(resolve(dist, file), 'utf8')).join('\n');
   for (const route of routes) assert.ok(sitemap.includes(`${site.domain}${route}</loc>`), `Missing sitemap URL: ${route}`);
   for (const route of ['/applications/patio/', '/inquiry/thanks/', '/404.html']) assert.ok(!sitemap.includes(`${site.domain}${route}</loc>`), `Excluded sitemap URL: ${route}`);
+  const entries = new Map([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(([, url, node]) => [decode(url), node]));
+  for (const route of routes) {
+    const url = `${site.domain}${route}`;
+    const node = entries.get(url);
+    assert.ok(node !== undefined, `Sitemap entry: ${route}`);
+    const expected = sitemapEntry({ url });
+    const images = [...node.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => decode(image));
+    assert.deepEqual(images, expected.img || [], `Image sitemap: ${route}`);
+    const lastmod = node.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    if (expected.lastmod) assert.equal(Date.parse(lastmod), Date.parse(expected.lastmod), `Sitemap lastmod: ${route}`);
+    else assert.equal(lastmod, undefined, `Omit unverified lastmod: ${route}`);
+  }
   assert.equal(readFileSync(resolve(dist, 'robots.txt'), 'utf8'), robots);
   console.log(`SEO built-output checks passed: ${allRoutes.length} HTML pages, visible specification/breadcrumb parity, image files, canonical URLs, sitemap and robots.`);
 }

@@ -1,4 +1,5 @@
 import { applications, icon, esc } from "./shared.js";
+import { productSpecifications } from "../product-catalog.mjs";
 
 /** Dialogs markup retained from the approved single-file prototype. */
 export function createDialogsTemplates(state, shared) {
@@ -31,7 +32,7 @@ export function createDialogsTemplates(state, shared) {
       ["Selection consideration", (p) => p.consider],
       [
         "Technical data",
-        (p) => (p.specs || []).map(([label,value]) => `${esc(label)}: ${esc(value)}`).join("<br>"),
+        (p) => productSpecifications(p).map(({ label, value, note }) => `${esc(label)}: ${esc(value)}${note ? ` (${esc(note)})` : ""}`).join("<br>"),
       ],
       ["MOQ / lead time", () => "Confirm with quotation"],
     ]

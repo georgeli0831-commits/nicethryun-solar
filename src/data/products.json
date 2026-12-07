@@ -124,62 +124,270 @@
   },
   {
     "id": "slim-wall",
-    "name": "HSG-A18 three-sided sensor wall light",
+    "name": "HSG-A18 three-sided solar wall light",
     "family": "sensor",
     "type": "compact",
-    "tag": "Three illuminated faces",
+    "tag": "Three-sided LED optics",
     "panel": "Integrated solar",
-    "mount": "Wall mounting",
+    "mount": "Wall mounting through two fixing slots shown on the supplier product image",
     "apps": [
       "entryway",
       "perimeter",
       "garden"
     ],
-    "short": "121 LEDs · Integrated solar panel",
-    "desc": "An integrated solar wall light with LEDs across three faces and a front motion sensor. Consider it for entrances and side passages where a compact wall format suits the site.",
+    "short": "Compact wall light with an integrated photovoltaic panel and motion-sensing modes.",
+    "desc": "An integrated solar sensor wall light with three illuminated faces and a single compact housing. Place the photovoltaic surface where it receives adequate direct sun.",
     "features": [
-      "Three illuminated faces",
-      "121 LEDs",
-      "Integrated polycrystalline panel",
-      "Front motion sensor"
+      "Three-sided LED layout",
+      "Integrated solar panel",
+      "Visible motion-sensor and control",
+      "Two mounting slots shown on the supplier product image"
     ],
-    "consider": "Confirm the lamp dimensions before planning the mounting layout. The source lists inner-box dimensions only, so no lamp dimensions are inferred from the packaging.",
+    "consider": "Choose a wall position with direct daylight to the built-in solar panel. Confirm clearances and mounting position with a sample.",
     "questions": [
-      "Confirmed product dimensions and mounting drawing",
-      "Required light colour and motion behaviour",
-      "Sample validation and destination documents"
+      "What direct sunlight is available at the mounting position?",
+      "Which motion-behaviour setting is needed?",
+      "Can the supplier confirm unboxed dimensions and the required battery profile?"
     ],
     "model": "HSG-A18",
-    "image": "products/slim-wall.png",
-    "crop": false,
+    "image": "products/slim-wall/d1-main.webp",
     "specs": [
-      [
-        "Product size",
-        "Confirm with sample"
-      ],
-      [
-        "Solar panel",
-        "Polycrystalline · 5.5 V · 0.33 W"
-      ],
-      [
-        "Battery",
-        "18650 · 3.7 V · 1,200 mAh"
-      ],
-      [
-        "LED count",
-        "121 × 2835 LEDs"
-      ],
-      [
-        "Listed colour temperature",
-        "6,500 K"
-      ],
-      [
-        "Control",
-        "Motion sensing"
-      ]
+      {
+        "key": "lamp_power",
+        "value": null,
+        "status": "not_specified"
+      },
+      {
+        "key": "lamp_voltage",
+        "value": null,
+        "status": "not_specified"
+      },
+      {
+        "key": "battery",
+        "value": "3.7 V · 1200",
+        "unit": "mAh",
+        "marker": 3,
+        "status": "supplier_stated"
+      },
+      {
+        "key": "solar_panel",
+        "value": "5.5 V · 0.33",
+        "unit": "W",
+        "marker": 4,
+        "status": "supplier_stated"
+      },
+      {
+        "key": "runtime",
+        "value": null,
+        "status": "not_specified"
+      },
+      {
+        "key": "net_weight",
+        "value": null,
+        "status": "not_specified"
+      },
+      {
+        "key": "size",
+        "value": null,
+        "status": "not_specified"
+      },
+      {
+        "key": "solar_panel_size",
+        "value": null,
+        "status": "not_specified"
+      },
+      {
+        "key": "led_count",
+        "value": "121",
+        "status": "supplier_stated"
+      }
     ],
-    "source": "Supplier specification; confirm with sample",
-    "specNote": "Values are from the supplied product specification and have not been independently tested. Confirm the selected configuration with a sample."
+    "source": "Supplier catalogue image and matching supplier specifications. Confirm with sample.",
+    "specNote": "Supplier-listed data has not been independently tested. Confirm the final configuration with a sample.",
+    "imageWidth": 1600,
+    "imageHeight": 1600,
+    "images": [
+      {
+        "file": "d1-main.webp",
+        "role": "main",
+        "altKey": "d1_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d1-main.webp"
+      },
+      {
+        "file": "d2-panel-and-mount.webp",
+        "role": "detail",
+        "altKey": "d2_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d2-panel-and-mount.webp"
+      },
+      {
+        "file": "d3-front-led-and-sensor.webp",
+        "role": "detail",
+        "altKey": "d3_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d3-front-led-and-sensor.webp"
+      },
+      {
+        "file": "d4-side-lighting-optics.webp",
+        "role": "detail",
+        "altKey": "d4_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d4-side-lighting-optics.webp"
+      },
+      {
+        "file": "s1-terracotta-courtyard-entry.webp",
+        "role": "scene",
+        "altKey": "s1_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s1-terracotta-courtyard-entry.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "s2-coastal-timber-porch.webp",
+        "role": "scene",
+        "altKey": "s2_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s2-coastal-timber-porch.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "s3-limestone-garden-gate.webp",
+        "role": "scene",
+        "altKey": "s3_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s3-limestone-garden-gate.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "s4-cedar-workshop-path.webp",
+        "role": "scene",
+        "altKey": "s4_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s4-cedar-workshop-path.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "c1-charging.webp",
+        "role": "concept",
+        "altKey": "c1_alt",
+        "evidence": "illustrative",
+        "width": 1920,
+        "height": 1080,
+        "thumbnail": "thumb-c1-charging.webp",
+        "captionKey": "illustrative_concept",
+        "legend": [
+          {
+            "marker": 1,
+            "key": "c1_panel"
+          },
+          {
+            "marker": 2,
+            "key": "c1_control"
+          },
+          {
+            "marker": 3,
+            "key": "c1_storage"
+          },
+          {
+            "marker": 4,
+            "key": "c1_lamp"
+          }
+        ]
+      },
+      {
+        "file": "c2-night-supply.webp",
+        "role": "concept",
+        "altKey": "c2_alt",
+        "evidence": "illustrative",
+        "width": 1920,
+        "height": 1080,
+        "thumbnail": "thumb-c2-night-supply.webp",
+        "captionKey": "illustrative_concept",
+        "legend": [
+          {
+            "marker": 1,
+            "key": "c2_storage"
+          },
+          {
+            "marker": 2,
+            "key": "c2_control"
+          },
+          {
+            "marker": 3,
+            "key": "c2_led"
+          }
+        ]
+      },
+      {
+        "file": "p1-specs.webp",
+        "role": "spec",
+        "altKey": "spec_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 2000,
+        "thumbnail": "thumb-p1-specs.webp"
+      }
+    ],
+    "text": {
+      "en": {
+        "name": "HSG-A18 three-sided solar wall light",
+        "tag": "Three-sided LED optics",
+        "short": "Compact wall light with an integrated photovoltaic panel and motion-sensing modes.",
+        "desc": "An integrated solar sensor wall light with three illuminated faces and a single compact housing. Place the photovoltaic surface where it receives adequate direct sun.",
+        "features": [
+          "Three-sided LED layout",
+          "Integrated solar panel",
+          "Visible motion-sensor and control",
+          "Two mounting slots shown on the supplier product image"
+        ],
+        "consider": "Choose a wall position with direct daylight to the built-in solar panel. Confirm clearances and mounting position with a sample.",
+        "questions": [
+          "What direct sunlight is available at the mounting position?",
+          "Which motion-behaviour setting is needed?",
+          "Can the supplier confirm unboxed dimensions and the required battery profile?"
+        ],
+        "illustrative_scene": "Illustrative installation scene.",
+        "illustrative_scene_scale_unverified": "Illustrative installation scene. Scale unverified.",
+        "illustrative_concept": "Illustrative concept. Internal elements are functional symbols, rather than a depiction of the internal construction.",
+        "c1_panel": "Photovoltaic surface converts received daylight to electrical energy.",
+        "c1_control": "A generic controller manages energy used for charging.",
+        "c1_storage": "The rechargeable battery stores energy while light is available.",
+        "c1_lamp": "Fixture shown for orientation. Its LEDs are not illustrated as a charging load.",
+        "c2_storage": "The battery can supply energy in darkness.",
+        "c2_control": "A generic controller routes stored energy to the selected lighting mode.",
+        "c2_led": "The light faces receive energy from that circuit. Output is presented as a concept rather than a measurement.",
+        "d1_alt": "HSG-A18 three-sided solar wall light in a clear supplier-original front view",
+        "d2_alt": "HSG-A18 three-sided solar wall light, integrated solar panel and mounting slots",
+        "d3_alt": "HSG-A18 three-sided solar wall light, front LED optics and motion sensor",
+        "d4_alt": "HSG-A18 three-sided solar wall light, right-side optics and tapered housing",
+        "s1_alt": "HSG-A18 three-sided solar wall light on a terracotta courtyard stair, illustrative installation",
+        "s2_alt": "HSG-A18 three-sided solar wall light on a coastal timber porch, illustrative installation",
+        "s3_alt": "HSG-A18 three-sided solar wall light on a limestone garden gate, illustrative installation",
+        "s4_alt": "HSG-A18 three-sided solar wall light on a cedar workshop path, illustrative installation",
+        "c1_alt": "Illustrative solar charging path for HSG-A18 three-sided solar wall light",
+        "c2_alt": "Illustrative night-time supply path for HSG-A18 three-sided solar wall light",
+        "spec_alt": "Technical figures and the original product shape for HSG-A18 three-sided solar wall light",
+        "specNote": "Supplier-listed data has not been independently tested. Confirm the final configuration with a sample."
+      }
+    },
+    "updatedAt": "2026-12-08"
   },
   {
     "id": "garden-spot",
@@ -376,5 +584,278 @@
     ],
     "source": "Supplier specification; confirm with sample",
     "specNote": "Values are from the supplied product specification and have not been independently tested. Confirm the selected configuration with a sample."
+  },
+  {
+    "id": "xyw145-three-head-wall",
+    "model": "XYW145",
+    "family": "sensor",
+    "type": "multi",
+    "panel": "Integrated solar",
+    "mount": "Exterior wall mounting",
+    "apps": [
+      "entryway",
+      "garden",
+      "perimeter"
+    ],
+    "name": "XYW145 three-head solar wall light",
+    "tag": "Multiple light heads",
+    "short": "Three linked optical heads.",
+    "desc": "An exterior wall light with three linked optical heads, a solar module above the lamp and a visible central sensor window.",
+    "features": [
+      "Three linked optical heads",
+      "Above-body photovoltaic module",
+      "Visible central sensor window",
+      "Supplier lists 128 LEDs"
+    ],
+    "consider": "Confirm installation clearances, mounting details and the stated electrical specifications using a sample.",
+    "questions": [
+      "Which supplier configuration does this enquiry refer to?",
+      "What mounting position and solar exposure are available?",
+      "Which operating mode and verification documents are required?"
+    ],
+    "image": "products/xyw145-three-head-wall/d1-main.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1600,
+    "specs": [
+      {
+        "key": "lamp_power",
+        "value": "8",
+        "unit": "W",
+        "marker": 1,
+        "status": "supplier_stated"
+      },
+      {
+        "key": "lamp_voltage",
+        "value": null,
+        "marker": 2,
+        "status": "not_specified"
+      },
+      {
+        "key": "battery",
+        "value": "3.7",
+        "unit": "V",
+        "marker": 3,
+        "note": "battery_capacity_pending",
+        "status": "supplier_stated"
+      },
+      {
+        "key": "solar_panel",
+        "value": "2 W · 5.5 V",
+        "marker": 4,
+        "status": "supplier_stated"
+      },
+      {
+        "key": "runtime",
+        "value": null,
+        "marker": 5,
+        "status": "not_specified"
+      },
+      {
+        "key": "net_weight",
+        "value": "0.412",
+        "unit": "kg",
+        "marker": 6,
+        "status": "supplier_stated"
+      },
+      {
+        "key": "size",
+        "value": null,
+        "marker": 7,
+        "note": "size_unit_pending",
+        "status": "to_be_confirmed"
+      },
+      {
+        "key": "led_count",
+        "value": "128",
+        "marker": 8,
+        "status": "supplier_stated"
+      }
+    ],
+    "source": "Supplier product image and matching supplier specifications. Confirm with sample.",
+    "specNote": "Supplier-listed data has not been independently tested. Confirm the final configuration with a sample.",
+    "images": [
+      {
+        "file": "d1-main.webp",
+        "role": "main",
+        "altKey": "d1_main_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d1-main.webp"
+      },
+      {
+        "file": "d2-solar-panel-and-stem.webp",
+        "role": "detail",
+        "altKey": "d2_solar_panel_and_stem_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d2-solar-panel-and-stem.webp"
+      },
+      {
+        "file": "d3-central-sensor-and-optics.webp",
+        "role": "detail",
+        "altKey": "d3_central_sensor_and_optics_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d3-central-sensor-and-optics.webp"
+      },
+      {
+        "file": "d4-right-optics-and-hinge.webp",
+        "role": "detail",
+        "altKey": "d4_right_optics_and_hinge_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 1600,
+        "thumbnail": "thumb-d4-right-optics-and-hinge.webp"
+      },
+      {
+        "file": "s1-metal-trade-entry.webp",
+        "role": "scene",
+        "altKey": "s1_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s1-metal-trade-entry.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "s2-ash-clad-cafe-door.webp",
+        "role": "scene",
+        "altKey": "s2_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s2-ash-clad-cafe-door.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "s3-basalt-courtyard-gate.webp",
+        "role": "scene",
+        "altKey": "s3_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s3-basalt-courtyard-gate.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "s4-brick-city-workshop.webp",
+        "role": "scene",
+        "altKey": "s4_alt",
+        "evidence": "composite-estimated-scale",
+        "width": 1600,
+        "height": 1200,
+        "thumbnail": "thumb-s4-brick-city-workshop.webp",
+        "captionKey": "illustrative_installation_scene_scale_unverified"
+      },
+      {
+        "file": "c1-charging.webp",
+        "role": "concept",
+        "altKey": "c1_alt",
+        "evidence": "illustrative",
+        "width": 1920,
+        "height": 1080,
+        "thumbnail": "thumb-c1-charging.webp",
+        "captionKey": "illustrative_concept",
+        "legend": [
+          {
+            "marker": 1,
+            "key": "c1_sunlight"
+          },
+          {
+            "marker": 2,
+            "key": "c1_panel"
+          },
+          {
+            "marker": 3,
+            "key": "c1_controller"
+          },
+          {
+            "marker": 4,
+            "key": "c1_battery"
+          }
+        ]
+      },
+      {
+        "file": "c2-night-supply.webp",
+        "role": "concept",
+        "altKey": "c2_alt",
+        "evidence": "illustrative",
+        "width": 1920,
+        "height": 1080,
+        "thumbnail": "thumb-c2-night-supply.webp",
+        "captionKey": "illustrative_concept",
+        "legend": [
+          {
+            "marker": 1,
+            "key": "c2_battery"
+          },
+          {
+            "marker": 2,
+            "key": "c2_controller"
+          },
+          {
+            "marker": 3,
+            "key": "c2_led_output"
+          }
+        ]
+      },
+      {
+        "file": "p1-specs.webp",
+        "role": "spec",
+        "altKey": "spec_alt",
+        "evidence": "photo",
+        "width": 1600,
+        "height": 2000,
+        "thumbnail": "thumb-p1-specs.webp"
+      }
+    ],
+    "text": {
+      "en": {
+        "name": "XYW145 three-head solar wall light",
+        "tag": "Multiple light heads",
+        "short": "Three linked optical heads.",
+        "desc": "An exterior wall light with three linked optical heads, a solar module above the lamp and a visible central sensor window.",
+        "features": [
+          "Three linked optical heads",
+          "Above-body photovoltaic module",
+          "Visible central sensor window",
+          "Supplier lists 128 LEDs"
+        ],
+        "consider": "Confirm installation clearances, mounting details and the stated electrical specifications using a sample.",
+        "questions": [
+          "Which supplier configuration does this enquiry refer to?",
+          "What mounting position and solar exposure are available?",
+          "Which operating mode and verification documents are required?"
+        ],
+        "battery_capacity_pending": "The source does not give an unambiguous battery capacity in mAh.",
+        "size_unit_pending": "The source does not state the measurement units or axes. Confirm product dimensions with a sample.",
+        "c1_sunlight": "Daylight reaches the photovoltaic surface.",
+        "c1_panel": "The solar panel converts light into electrical energy.",
+        "c1_controller": "The charge controller manages energy entering the battery.",
+        "c1_battery": "The battery stores available energy for later operation.",
+        "c2_battery": "The rechargeable battery supplies stored electricity after dark.",
+        "c2_controller": "Control circuitry regulates power to the LEDs according to the selected mode.",
+        "c2_led_output": "The LEDs use the supplied power. Actual operating duration depends on charge and mode.",
+        "illustrative_concept": "Illustrative concept",
+        "illustrative_installation": "Illustrative installation scene",
+        "illustrative_installation_scale_unverified": "Illustrative installation scene. Scale unverified.",
+        "d1_main_alt": "XYW145 three-head solar wall light shown from its available original front viewing angle",
+        "d2_solar_panel_and_stem_alt": "XYW145 three-head solar wall light close-up of the solar panel and stem",
+        "d3_central_sensor_and_optics_alt": "XYW145 three-head solar wall light close-up of the central sensor and optics",
+        "d4_right_optics_and_hinge_alt": "XYW145 three-head solar wall light close-up of the right optics and hinge",
+        "s1_alt": "XYW145 three-head solar wall light in an illustrative application at the trade counter side entrance",
+        "s2_alt": "XYW145 three-head solar wall light in an illustrative application at the ash-clad café utility entrance",
+        "s3_alt": "XYW145 three-head solar wall light in an illustrative application at the basalt courtyard gate",
+        "s4_alt": "XYW145 three-head solar wall light in an illustrative application at the buff-brick city workshop",
+        "c1_alt": "Daylight charging functional exploded concept for the XYW145 three-head solar wall light",
+        "c2_alt": "Nighttime battery supply functional exploded concept for the XYW145 three-head solar wall light",
+        "spec_alt": "Numbered specification figures for the XYW145 three-head solar wall light",
+        "specNote": "Supplier-listed data has not been independently tested. Confirm the final configuration with a sample."
+      }
+    },
+    "updatedAt": "2026-12-08"
   }
 ]
