@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 import { site } from '../src/config/site.mjs';
 import { canonicalPathFor, createPageSeo, createSitemapSerializer, isSearchIndexable, normalizePath, robotsText, serializeJsonLd } from '../src/lib/seo.mjs';
 import { localizedProduct, productSpecifications } from '../src/lib/product-catalog.mjs';
@@ -119,6 +119,12 @@ console.log(`SEO source checks passed: ${routes.length} canonical routes, ${prod
 
 if (process.argv.includes('--built')) {
   const dist = resolve(root, 'dist');
+  const supplierModelPattern = /\b(?:XYW|HSG)[-\w]*/i;
+  for (const entry of readdirSync(dist, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(?:html|m?js|json|csv|xml|txt)$/i.test(entry.name)) continue;
+    const file = resolve(entry.parentPath, entry.name);
+    assert.ok(!supplierModelPattern.test(readFileSync(file, 'utf8')), `Internal model code in ${relative(dist, file)}`);
+  }
   const decode = (value) => value.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   const visible = (value) => decode(value.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
   const allRoutes = [...routes, '/applications/patio/', '/inquiry/thanks/', '/404.html'];

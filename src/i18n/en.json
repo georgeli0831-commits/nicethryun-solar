@@ -29,5 +29,9 @@
   "catalogue.caption.illustrative_installation_scale_unverified": "Illustrative installation scene. Scale not confirmed.",
   "catalogue.caption.illustrative_scene_scale_unverified": "Illustrative installation scene. Scale not confirmed.",
   "catalogue.concept.charging": "Solar charging",
-  "catalogue.concept.night_supply": "Nighttime supply"
+  "catalogue.concept.night_supply": "Nighttime supply",
+  "catalogue.spec.battery_format": "Battery cell format",
+  "catalogue.spec.solar_cell_type": "Solar cell type",
+  "catalogue.spec.led_type": "LED type",
+  "catalogue.spec.control": "Control"
 }

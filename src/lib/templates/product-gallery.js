@@ -2,8 +2,12 @@ import { conceptHeading, productGallery, productSpecifications } from "../produc
 import { assets, esc } from "./shared.js";
 
 function renderImage(image, loading, thumbnail = false) {
-  const src = thumbnail && image.thumb ? image.thumb : image.src;
-  return `<img src="${esc(assets(src))}" alt="${esc(image.alt)}" width="${image.width}" height="${image.height}" loading="${loading}" decoding="async">`;
+  const useThumbnail = thumbnail && image.thumb;
+  const src = useThumbnail ? image.thumb : image.src;
+  const width = useThumbnail ? image.thumbnailWidth : image.width;
+  const height = useThumbnail ? image.thumbnailHeight : image.height;
+  const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
+  return `<img src="${esc(assets(src))}" alt="${esc(image.alt)}"${dimensions} loading="${loading}" decoding="async">`;
 }
 
 export function renderGallery(product, productImage, assetsForApplication, locale) {

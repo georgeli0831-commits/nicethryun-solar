@@ -65,9 +65,10 @@ const applicationDescriptions = {
 };
 
 const productDescriptions = {
+  'nm03-three-head-solar-sensor-light': 'NM03 solar motion sensor wall light with three heads and 128 LEDs. Check wall placement, panel exposure and specifications for outdoor entrances.',
   'multi-head': 'Three-head solar motion sensor wall light with an integrated panel and adjustable heads. Review mounting options for entrances and outdoor gates.',
-  'compact-wall': 'XYW068 compact solar motion sensor wall light with an integrated panel. Review supplier specifications for side passages, doors and garden gates.',
-  'slim-wall': 'HSG-A18 three-sided solar motion sensor wall light with an integrated panel. Review the lamp layout and supplier data for entrances and side passages.',
+  'compact-wall': 'NW01 compact solar motion sensor wall light with an integrated panel. Review supplier specifications for side passages, doors and garden gates.',
+  'slim-wall': 'NW02 three-sided solar motion sensor wall light with an integrated panel. Review the lamp layout and supplier data for entrances and side passages.',
   'garden-spot': 'Four-leaf solar pendant light with a separate panel for sheltered garden seating and patios. Review the mounting format and supplier specifications.',
   'split-panel': '333 LED split-panel solar motion sensor wall light with four heads. Review the separate panel, cable layout and mounting options for doorways.',
   'solar-flood': '333 LED integrated solar motion sensor wall light with four heads and a top-mounted panel. Review the layout and supplier specifications.',
