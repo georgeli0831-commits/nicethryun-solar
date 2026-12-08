@@ -192,19 +192,47 @@ function mountSceneExplorer(){
   }
 }
 mountSceneExplorer();
+const factoryProofImages=[...document.querySelectorAll('[data-proof-src]')];
+function loadFactoryProof(img){
+  img.src=img.dataset.proofSrc;
+  img.hidden=false;
+}
+if('IntersectionObserver' in window){
+  const proofObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      loadFactoryProof(entry.target.querySelector('[data-proof-src]'));
+      proofObserver.unobserve(entry.target);
+    }
+  },{rootMargin:'160px'});
+  factoryProofImages.forEach(img=>proofObserver.observe(img.parentElement));
+}else factoryProofImages.forEach(loadFactoryProof);
 document.querySelectorAll('[data-range-filter]').forEach(button=>{ const family=button.dataset.rangeFilter; if(family!=='all'&&!products.some(product=>product.family===family))button.hidden=true; });
 document.querySelectorAll('[data-range-filter]').forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.rangeFilter;document.querySelectorAll('[data-range-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));document.querySelectorAll('[data-product-family]').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.productFamily!==filter;});}));
 const stage=document.getElementById('solar-stage'), hero=document.querySelector('.a-hero');
+const poster=stage.querySelector('.a-hero-poster');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let scene,sceneFailed=false;
+let scene,sceneFailed=false,sceneRequested=false;
 stage.addEventListener('solar-ready',()=>{if(!sceneFailed)stage.classList.add('is-ready');});
 function sceneFallback(){sceneFailed=true;scene=null;stage.classList.remove('is-ready');}
 stage.addEventListener('solar-error',sceneFallback);
-import('./solar-scene.js').then(({mountSolarScene})=>{
-  const mounted=mountSolarScene(stage,{mode:'night',motion:!reducedMotion.matches,reducedMotion:reducedMotion.matches});
-  if(!mounted||sceneFailed){sceneFallback();return;}
-  scene=mounted;
-}).catch(sceneFallback);
+function requestSolarScene(){
+  if(sceneRequested || !heroPainted || !heroVisible || document.hidden)return;
+  sceneRequested=true;
+  const mount=()=>{
+    if(!heroVisible || document.hidden){sceneRequested=false;return;}
+    import('./solar-scene.js').then(({mountSolarScene})=>{
+      const mounted=mountSolarScene(stage,{
+        mode:'night',motion:!reducedMotion.matches,reducedMotion:reducedMotion.matches,
+        targetImage:poster.currentSrc || poster.src,
+      });
+      if(!mounted||sceneFailed){sceneFallback();return;}
+      scene=mounted;
+    }).catch(sceneFallback);
+  };
+  if('requestIdleCallback' in window)window.requestIdleCallback(mount,{timeout:1200});
+  else window.setTimeout(mount,0);
+}
 
 // The presentation follows the visitor; no demo controls sit in the buying path.
 const backdrops=[...document.querySelectorAll('[data-hero-bg]')];
@@ -220,7 +248,7 @@ function positionHeroSubjects(){
   backdrops.forEach(img=>{
     if(!img.dataset.productBounds)return;
     const [x0,y0,x1,y1]=img.dataset.productBounds.split(',').map(Number);
-    const iw=img.naturalWidth||1672,ih=img.naturalHeight||941;
+    const iw=img.naturalWidth||Number(img.getAttribute('width')),ih=img.naturalHeight||Number(img.getAttribute('height'));
     const scale=Math.max(width/iw,height/ih)*(narrow?1.6:1.35),drawWidth=iw*scale,drawHeight=ih*scale;
     const overflowX=Math.max(0,drawWidth-width),overflowY=Math.max(0,drawHeight-height);
     const subjectWidth=(x1-x0)*drawWidth;
@@ -237,7 +265,7 @@ function positionHeroSubjects(){
 backdrops.forEach(img=>img.addEventListener('load',positionHeroSubjects,{once:true}));
 new ResizeObserver(positionHeroSubjects).observe(heroVisual);
 positionHeroSubjects();
-let activeBackdrop=0,backdropTimer,heroVisible=true;
+let activeBackdrop=0,backdropTimer,heroVisible=true,heroPainted=false;
 const backdropInterval=Number(document.querySelector('.a-hero-backdrops').dataset.rotationInterval)||2000;
 // A URL-only local review mode lets each crop be checked without adding controls.
 const previewBackdrop=backdrops.findIndex(img=>img.dataset.heroBg===new URLSearchParams(location.search).get('preview-scene'));
@@ -248,18 +276,64 @@ function showBackdrop(index){
   document.getElementById('a-bg-kind').textContent=selected.dataset.kind;
   document.getElementById('a-bg-caption').textContent=selected.dataset.caption;
 }
+function loadBackdrop(img){
+  if(!img.dataset.backdropSrc)return;
+  img.src=img.dataset.backdropSrc;
+  delete img.dataset.backdropSrc;
+}
+function prefetchNextBackdrop(){
+  for(let offset=1;offset<backdrops.length;offset++){
+    const next=backdrops[(activeBackdrop+offset)%backdrops.length];
+    if(next.hasAttribute('src')&&next.complete&&!next.naturalWidth)continue;
+    loadBackdrop(next);
+    return next;
+  }
+}
+function rotateBackdrop(){
+  const next=prefetchNextBackdrop();
+  // Leave the current photo visible if the next one is still downloading.
+  if(next?.complete&&next.naturalWidth)showBackdrop(backdrops.indexOf(next));
+  restartBackdropRotation();
+}
 function restartBackdropRotation(){
-  clearInterval(backdropTimer);
-  if(previewBackdrop<0&&!reducedMotion.matches&&!document.hidden&&heroVisible&&backdrops.length>1){
-    backdropTimer=setInterval(()=>showBackdrop(activeBackdrop+1),backdropInterval);
+  clearTimeout(backdropTimer);
+  if(heroPainted&&previewBackdrop<0&&!reducedMotion.matches&&!document.hidden&&heroVisible&&backdrops.length>1){
+    prefetchNextBackdrop();
+    backdropTimer=setTimeout(rotateBackdrop,backdropInterval);
   }
 }
 reducedMotion.addEventListener('change',()=>{scene?.setMotion(!reducedMotion.matches);restartBackdropRotation();});
-document.addEventListener('visibilitychange',restartBackdropRotation);
+function resumeHero(){requestSolarScene();restartBackdropRotation();}
+document.addEventListener('visibilitychange',resumeHero);
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{
-  heroVisible=entries[0].isIntersecting;restartBackdropRotation();
+  heroVisible=entries[0].isIntersecting;resumeHero();
 },{threshold:0.1}).observe(hero);}
-restartBackdropRotation();
-if(previewBackdrop>=0)showBackdrop(previewBackdrop);
+if(previewBackdrop>=0){
+  const preview=backdrops[previewBackdrop];
+  if(preview.complete&&preview.naturalWidth)showBackdrop(previewBackdrop);
+  else{
+    preview.addEventListener('load',()=>showBackdrop(previewBackdrop),{once:true});
+    loadBackdrop(preview);
+  }
+}
+function waitForContentPaint(){
+  if(!window.PerformanceObserver?.supportedEntryTypes?.includes('paint') ||
+      performance.getEntriesByName('first-contentful-paint','paint').length)return;
+  return new Promise(resolve=>{
+    const observer=new PerformanceObserver(entries=>{
+      if(!entries.getEntriesByName('first-contentful-paint').length)return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe({type:'paint',buffered:true});
+  });
+}
+// Decode the initial images, then allow a rendered frame before loading enhancements.
+Promise.allSettled([poster,backdrops[0]].map(img=>img.decode?.()))
+  .then(waitForContentPaint)
+  .then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    heroPainted=true;
+    resumeHero();
+  })));
 
 document.querySelector('[data-whatsapp-preview]')?.addEventListener('click',()=>toast('WhatsApp contact is not connected in this preview.'));

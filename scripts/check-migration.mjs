@@ -3,6 +3,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { site } from '../src/config/site.mjs';
+import { canonicalPathFor } from '../src/lib/seo.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const json = p => JSON.parse(read(p));
@@ -23,7 +25,7 @@ for (const route of routes) {
   assert.match(html, /<main[^>]*>[\s\S]*?<h1[ >]/, `${route} must have static main/h1`);
   assert(!html.includes('href="#/'), `${route} has hash-route links`);
   assert(!html.includes('data:image/'), `${route} has inline bitmap`);
-  assert.match(html, /<link rel="canonical" href="https:\/\/nicethryun-solar.example\//);
+  assert(html.includes(`<link rel="canonical" href="${site.domain}${canonicalPathFor(route)}"`), `${route} production canonical`);
   assert(!/zelmo|#F2C200|#1F2328/i.test(html), `${route} old brand/theme`);
 }
 for (const [id, content] of Object.entries(json('src/data/resources.json'))) {
@@ -36,7 +38,10 @@ if (demoPath) {
   const app=scripts[2];const context={};vm.createContext(context);
   vm.runInContext(app.slice(app.indexOf('  const products'),app.indexOf('  const storageKey'))+';globalThis.data={products,applications,familyNames,typeNames}',context);
   const original=JSON.parse(JSON.stringify(context.data));
-  assert.deepEqual(products, original.products);
+  // The catalogue can add entries and refresh media. Preserve each published product ID.
+  const productIds = new Set(products.map(({ id }) => id));
+  assert.equal(productIds.size, products.length, 'Product IDs must be unique');
+  for (const { id } of original.products) assert(productIds.has(id), `Keep published product route ${id}`);
   assert.deepEqual(applications, original.applications);
   assert.deepEqual(json('src/data/labels.json'), {familyNames:original.familyNames,typeNames:original.typeNames});
   const css=[...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n');

@@ -5,6 +5,7 @@ import {
   createTemplates,
 } from "../lib/templates.js";
 import { icon } from "../lib/icons.js";
+import { productSpecifications } from "../lib/product-catalog.mjs";
 import { routeHref } from "../lib/links.js";
 import resources from "../data/resources.json";
 import { inquiryLive } from "../config/site.mjs";
@@ -437,7 +438,7 @@ function downloadComparison() {
         p.mount,
         p.apps.map((a) => applications[a].label).join("; "),
         p.features.join("; "),
-        (p.specs || []).map(([label,value]) => `${label}: ${value}`).join("; "),
+        productSpecifications(p).map(({ label, value, note }) => `${label}: ${value}${note ? ` (${note})` : ""}`).join("; "),
       ]),
     ]),
     "text/csv;charset=utf-8",
@@ -447,7 +448,7 @@ function productDownload(id) {
   const p = getProduct(id);
   download(
     `NICETHRYUN-${id}-overview.txt`,
-    `NICETHRYUN — PRODUCT FAMILY OVERVIEW\n\n${p.name}\n${p.desc}\n\nFORMAT\n${p.features.join("\n")}\nPanel: ${p.panel}\nMounting: ${p.mount}\nApplications: ${p.apps.map((a) => applications[a].label).join(", ")}\n\nSELECTION NOTES\n${p.consider}\n\nSUPPLIER SPECIFICATION\n${(p.specs || []).map(([label,value]) => `${label}: ${value}`).join("\n")}\n${p.specNote || "Confirm with sample."}\n\nCONFIRM WITH YOUR QUOTATION\n${p.questions.join("\n")}\nMOQ, lead time, destination documents and commercial terms.\n\nSource: ${p.source}. Supplied reference material; model and specifications require confirmation. This overview is a planning aid, not a technical datasheet.\n`,
+    `NICETHRYUN — PRODUCT FAMILY OVERVIEW\n\n${p.name}\n${p.desc}\n\nFORMAT\n${p.features.join("\n")}\nPanel: ${p.panel}\nMounting: ${p.mount}\nApplications: ${p.apps.map((a) => applications[a].label).join(", ")}\n\nSELECTION NOTES\n${p.consider}\n\nSUPPLIER SPECIFICATION\n${productSpecifications(p).map(({ label, value, note }) => `${label}: ${value}${note ? ` (${note})` : ""}`).join("\n")}\n${p.specNote || "Confirm with sample."}\n\nCONFIRM WITH YOUR QUOTATION\n${p.questions.join("\n")}\nMOQ, lead time, destination documents and commercial terms.\n\nSource: ${p.source}. Supplied reference material; model and specifications require confirmation. This overview is a planning aid, not a technical datasheet.\n`,
   );
 }
 function requestDocs(message, id) {
@@ -521,14 +522,32 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (target.dataset.gallery) {
-    const p = getProduct(target.dataset.product);
-    document.getElementById("detail-image").innerHTML =
-      target.dataset.gallery === p.image
-        ? productImage(p)
-        : `<img src="${assets(target.dataset.gallery)}" alt="${target.getAttribute("aria-label")}">`;
-    document
+    const mount = document.getElementById("detail-image");
+    const { gallery, galleryRole, galleryCaption, galleryAlt, galleryWidth, galleryHeight } = target.dataset;
+    if (galleryRole) {
+      const image = new Image(Number(galleryWidth), Number(galleryHeight));
+      image.src = assets(gallery);
+      image.alt = galleryAlt || "";
+      image.decoding = "async";
+      mount.dataset.imageRole = galleryRole;
+      mount.replaceChildren(image);
+      const caption = document.getElementById("detail-image-caption");
+      caption.textContent = galleryCaption || "";
+      caption.hidden = !galleryCaption;
+    } else {
+      const product = getProduct(target.dataset.product);
+      if (gallery === product.image) {
+        mount.innerHTML = productImage(product, "", "eager");
+      } else {
+        const image = new Image();
+        image.src = assets(gallery);
+        image.alt = target.getAttribute("aria-label") || "";
+        mount.replaceChildren(image);
+      }
+    }
+    target.closest(".detail-gallery")
       .querySelectorAll("[data-gallery]")
-      .forEach((b) => b.setAttribute("aria-pressed", String(b === target)));
+      .forEach((button) => button.setAttribute("aria-pressed", String(button === target)));
     return;
   }
   if (target.dataset.qtyStep) {

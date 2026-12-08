@@ -9,6 +9,7 @@ import { site } from '../config/site.mjs';
 import { icon } from '../lib/icons.js';
 import '../styles/global.css';
 import '../styles/atrium-inner.css';
+import '../styles/product-gallery.css';
 interface Props { title?: string; description?: string; noindex?: boolean; thanks?: boolean }
 const { title = 'NICETHRYUN — Solar security lighting for your business', description = 'Explore NICETHRYUN solar security lighting for distributors, OEM brands and project buyers. Compare product families and build a quotation brief.', noindex = false, thanks = false } = Astro.props;
 const whatsapp = site.contact.whatsapp;
@@ -20,7 +21,9 @@ const whatsapp = site.contact.whatsapp;
     <SEO title={title} description={description} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <TrackingHead />
-    <link rel="icon" type="image/png" href="/images/b5-lineart.png" sizes="1254x1254" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   </head>
   <body data-thanks={thanks ? '' : undefined}>
     <TrackingBody />

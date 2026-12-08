@@ -1,4 +1,5 @@
-import products from "../../data/products.json";
+import sourceProducts from "../../data/products.json";
+import { localizedProduct, productGallery } from "../product-catalog.mjs";
 import imagePaths from "../../data/image-paths.json";
 import applications from "../../data/applications.json";
 import labels from "../../data/labels.json";
@@ -7,6 +8,8 @@ import manufacturingProcess from "../../data/manufacturing-process.json";
 import resourceCards from "../../data/resource-cards.json";
 import { icon } from "../icons.js";
 import { normalizeLinks } from "../links.js";
+const products = sourceProducts.map((product) => localizedProduct(product));
+
 export {
   products,
   applications,
@@ -24,7 +27,7 @@ export const esc = (value) =>
         c
       ],
   );
-export const assets = (name) => imagePaths[name] || `/images/${name}`;
+export const assets = (name) => imagePaths[name] || (name.startsWith("/") ? name : `/images/${name}`);
 export const { familyNames, typeNames } = labels;
 
 /** Markup shared by statically rendered pages and native interactive updates. */
@@ -36,10 +39,15 @@ export function createSharedTemplates(state = {}) {
   function breadcrumb(items) {
     return `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a>${items.map((x) => `${icon("chevron-right")}${x[1] ? `<a href="#${x[1]}">${esc(x[0])}</a>` : `<span aria-current="page">${esc(x[0])}</span>`}`).join("")}</nav>`;
   }
-  function productImage(p, extra = "") {
-    return p.crop
-      ? `<div class="multi-crop ${extra}"><img src="${assets(p.image)}" alt="${esc(p.name)}" loading="lazy"></div>`
-      : `<img class="${extra}" src="${assets(p.image)}" alt="${esc(p.name)}" loading="lazy">`;
+  function productImage(p, extra = "", loading = "lazy") {
+    const main = productGallery(p).find((image) => image.role === "main");
+    const src = esc(assets(main?.src || p.image));
+    const alt = esc(main?.alt || p.name);
+    const width = main?.width || p.imageWidth;
+    const height = main?.height || p.imageHeight;
+    const dimensions = width && height ? ` width="${width}" height="${height}"` : "";
+    if (p.crop && !main) return `<div class="multi-crop ${extra}"><img src="${src}" alt="${alt}" loading="${loading}"${dimensions}></div>`;
+    return `<img class="${extra}" src="${src}" alt="${alt}" loading="${loading}"${dimensions}>`;
   }
   function categorySidebar(query = new URLSearchParams()) {
     const fam = query.get("family"),
